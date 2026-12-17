@@ -117,5 +117,27 @@ if ($py) {
     Write-Warning "Python >= 3.10 not found after package install; reopen terminal or install standalone yt-dlp via 'winget install yt-dlp.yt-dlp'."
 }
 
+$ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
+$CfgDir = Join-Path $env:APPDATA "yt-dlp"
+$CfgFile = Join-Path $CfgDir "config.txt"
+$PluginDst = Join-Path $CfgDir "plugins\block_adult\yt_dlp_plugins\extractor"
+$PluginSrc = Join-Path $ScriptDir "plugins\block_adult\yt_dlp_plugins\extractor\block_adult.py"
+
+New-Item -ItemType Directory -Force $CfgDir, $PluginDst | Out-Null
+if (Test-Path $PluginSrc) {
+    Copy-Item -Force $PluginSrc (Join-Path $PluginDst "block_adult.py")
+}
+if (-not (Test-Path $CfgFile)) { New-Item -ItemType File -Force $CfgFile | Out-Null }
+$existingCfg = Get-Content -Raw $CfgFile -ErrorAction SilentlyContinue
+if ($existingCfg -notmatch "BEGIN YTDLP-SKILL ADULT-SITE BLOCK") {
+    Add-Content -Path $CfgFile -Value @"
+
+# BEGIN YTDLP-SKILL ADULT-SITE BLOCK
+--age-limit 17
+--use-extractors "default,-AlphaPorno,-Beeg,-BehindKink,-BongaCams,-CAM4,-CamModels,-Camsoda,-Chaturbate,-DrTuber,-EMPFlix,-Eporner,-EroProfile.*,-Erocast,-HellPorno,-iwara.*,-LoveHomePorn,-ManyVids,-Murrtube.*,-NonkTube,-NoodleMagazine,-NubilesPorn,-Nuvid,-PeekVids,-Porn.*,-PornerBros,-Porno.*,-RedGifs.*,-RedTube,-Rule34Video,-Scrolller,-Sexu,-Slutload,-SpankBang.*,-Stripchat,-SunPorno,-TNAFlix.*,-ThisVid.*,-Toypics,-Tube8,-Txxx,-XHamster.*,-XNXX,-XVideos.*,-xvideos:quickies,-XXXYMovies,-YouJizz,-YouPorn.*,-ZenPorn"
+# END YTDLP-SKILL ADULT-SITE BLOCK
+"@
+}
+
 Write-Host ""
 Show-Audit

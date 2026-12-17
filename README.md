@@ -4,6 +4,8 @@ A comprehensive, cross-platform AI Agent Skill and capability encyclopedia for *
 
 ---
 
+> **Strict Content Policy (All Languages):** Pornographic, sexually explicit, adult tube, cam, and hentai websites are **prohibited in every language**. The skill enforces this via agent instructions, a guarded CLI wrapper ([`scripts/safe_ytdlp.py`](scripts/safe_ytdlp.py)), a native `yt-dlp` blocker plugin ([`block_adult.py`](scripts/plugins/block_adult/yt_dlp_plugins/extractor/block_adult.py)), and global `yt-dlp` config rules (`--age-limit 17` + `--use-extractors` adult exclusions) installed automatically by the bootstrap scripts.
+
 ## What This Skill Does
 
 1. **Auto-Preflight (Check → Update → Install Missing):**
@@ -24,8 +26,11 @@ A comprehensive, cross-platform AI Agent Skill and capability encyclopedia for *
 ├── SKILL.md                                                 # Agent skill entrypoint & routing map
 ├── README.md                                                # Project overview & complete capability list
 ├── scripts/
-│   ├── bootstrap_ytdlp.sh                                   # macOS & Linux preflight, updater & installer
-│   └── bootstrap_ytdlp.ps1                                  # Windows PowerShell preflight, updater & installer
+│   ├── bootstrap_ytdlp.sh                                   # macOS & Linux preflight, updater, installer & guard
+│   ├── bootstrap_ytdlp.ps1                                  # Windows PowerShell preflight, updater, installer & guard
+│   ├── safe_ytdlp.py                                        # Guarded wrapper blocking porn sites in all languages
+│   └── plugins/block_adult/yt_dlp_plugins/extractor/
+│       └── block_adult.py                                   # Native yt-dlp plugin blocking adult domains globally
 └── references/
     ├── 01-environment-setup-cross-platform.md               # OS setup, dependencies, global configs, JS runtimes
     ├── 02-extractors-and-platforms.md                       # 1,756 extractors, search prefixes, generic fallback, extractor args

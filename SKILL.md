@@ -5,6 +5,9 @@ description: Comprehensive cross-platform (macOS, Linux, Windows) yt-dlp skill c
 
 # yt-dlp Master Skill (macOS · Linux · Windows)
 
+> **PROHIBITED CONTENT POLICY (MANDATORY · ALL LANGUAGES):**
+> Pornographic, sexually explicit, NSFW adult tube, cam, hentai, escort, or adult-only websites are **strictly prohibited in every language** (English, Chinese, Japanese, Korean, Russian, Spanish, French, German, Arabic, etc.). **Never** download, inspect, extract metadata/comments/subtitles/thumbnails from, search, or use `generic` / `.m3u8` / `.mpd` / plugins on any pornographic site or sexually explicit content. If a URL, domain, search query, or batch file points to a porn site in any language, refuse immediately without executing `yt-dlp`. When executing commands programmatically, use [`scripts/safe_ytdlp.py`](scripts/safe_ytdlp.py) and keep the global adult-guard config + `block_adult` plugin enabled.
+
 `yt-dlp` is not just a YouTube downloader—it is a full-spectrum media extraction, filtering, downloading, post-processing, and automation engine supporting **1,756+ extractors**, direct search prefixes, arbitrary time/chapter slicing, transcript & live-chat capture, SponsorBlock editing, browser-cookie/MSO authentication, TLS fingerprint impersonation, and an embeddable Python API (`yt_dlp.YoutubeDL`).
 
 ---

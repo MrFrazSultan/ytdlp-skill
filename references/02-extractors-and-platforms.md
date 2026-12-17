@@ -19,6 +19,8 @@ Verified on `yt-dlp 2026.12.12`:
 
 When given a URL, `yt-dlp` matches extractors in order until a specialized extractor handles it. If none matches, it falls back to the `generic` / `html5` extractors to inspect `<video>`, `<audio>`, `.m3u8`, `.mpd`, JSON-LD, OpenGraph, and embedded players (e.g., embedded YouTube/Vimeo/SoundCloud iframes inside blog posts).
 
+> **Adult / Pornographic Site Prohibition (All Languages):** All pornographic, sexually explicit, adult tube, cam, and hentai extractors and domains (in any language) are **strictly prohibited** by this skill, blocked by `scripts/safe_ytdlp.py`, excluded via `--use-extractors` + `--age-limit 17`, and rejected at extractor dispatch by the `block_adult` plugin.
+
 ---
 
 ## 2. Major Platform Capabilities Matrix

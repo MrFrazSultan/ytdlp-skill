@@ -273,6 +273,31 @@ apply_linux() {
   install_or_upgrade_pip_packages "$py_bin"
 }
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+
+install_adult_guard() {
+  local cfg_dir="${XDG_CONFIG_HOME:-$HOME/.config}/yt-dlp"
+  local cfg_file="$cfg_dir/config"
+  local plugin_dst="$cfg_dir/plugins/block_adult/yt_dlp_plugins/extractor"
+  local plugin_src="$SCRIPT_DIR/plugins/block_adult/yt_dlp_plugins/extractor/block_adult.py"
+
+  mkdir -p "$cfg_dir" "$plugin_dst"
+  if [[ -f "$plugin_src" ]]; then
+    cp -f "$plugin_src" "$plugin_dst/block_adult.py"
+  fi
+
+  touch "$cfg_file"
+  if ! grep -q "BEGIN YTDLP-SKILL ADULT-SITE BLOCK" "$cfg_file" 2>/dev/null; then
+    cat >>"$cfg_file" <<'EOF'
+
+# BEGIN YTDLP-SKILL ADULT-SITE BLOCK
+--age-limit 17
+--use-extractors "default,-AlphaPorno,-Beeg,-BehindKink,-BongaCams,-CAM4,-CamModels,-Camsoda,-Chaturbate,-DrTuber,-EMPFlix,-Eporner,-EroProfile.*,-Erocast,-HellPorno,-iwara.*,-LoveHomePorn,-ManyVids,-Murrtube.*,-NonkTube,-NoodleMagazine,-NubilesPorn,-Nuvid,-PeekVids,-Porn.*,-PornerBros,-Porno.*,-RedGifs.*,-RedTube,-Rule34Video,-Scrolller,-Sexu,-Slutload,-SpankBang.*,-Stripchat,-SunPorno,-TNAFlix.*,-ThisVid.*,-Toypics,-Tube8,-Txxx,-XHamster.*,-XNXX,-XVideos.*,-xvideos:quickies,-XXXYMovies,-YouJizz,-YouPorn.*,-ZenPorn"
+# END YTDLP-SKILL ADULT-SITE BLOCK
+EOF
+  fi
+}
+
 if [[ "$MODE" == "check" ]]; then
   print_audit
   exit 0
@@ -283,6 +308,8 @@ if [[ "$OS_NAME" == "Darwin" ]]; then
 else
   apply_linux
 fi
+
+install_adult_guard
 
 echo ""
 echo "=== Post-Install Verification ==="
