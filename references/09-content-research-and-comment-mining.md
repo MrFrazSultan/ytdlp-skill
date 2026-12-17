@@ -92,8 +92,11 @@ yt-dlp --skip-download --write-comments \
 - **SoundCloud & Bandcamp:**
   - SoundCloud: tracks, sets, user profiles/likes/reposts, **related tracks** (`soundcloud:related`), **track stations** (`soundcloud:trackstation`), search (`scsearchN:`), and **timed comments** (`--write-comments`).
   - Bandcamp: artist catalogs, albums, `Bandcamp:weekly`, lossless audio, tags, and release dates.
-- **Bilibili, Twitch, Reddit, LinkedIn, Pinterest:**
-  - Bilibili: space videos/audio, collections, series, favorites, dynamics, Danmaku subtitles, **comments + replies**, `bilisearchN:`.
+- **Chinese & East Asian Platforms (Douyin, Xiaohongshu / RedNote, Weibo, Bilibili, Zhihu, Douyu, Huya, NetEase, QQ Music, Ximalaya):**
+  - **Douyin, Xiaohongshu (`XiaoHongShu`), Weibo (`WeiboUser`, `WeiboVideo`), Ixigua, Toutiao, Zhihu:** Extract posts, user feeds (Weibo), engagement/metadata, and video streams (use `--cookies-from-browser`, `--impersonate`, or CN proxy when region/login gated).
+  - **Bilibili & Niconico:** Full space videos/audio, collections, series, favorites, dynamics, Danmaku/subtitles, **comments + replies** (`--write-comments`), `bilisearchN:`, `nicosearchN:` / `nicosearchdate:`.
+  - **Youku, iQIYI, Tencent Video (`vqq`), MangoTV, Douyu, Huya, AcFun, QQ Music, NetEase Cloud Music, Ximalaya:** Video/live/music/podcast metadata & streams (`--xff CN` or proxy for geo-blocked titles).
+- **Twitch, Reddit, LinkedIn, Pinterest:**
   - Twitch: channel `/videos`, `/clips`, `/collections` tabs, VODs, Clips, live status.
   - Reddit: `v.redd.it` video + captions (`subtitles`).
   - LinkedIn: posts, events (`linkedin:events`), Learning courses (`linkedin:learning:course` + transcripts with cookies).

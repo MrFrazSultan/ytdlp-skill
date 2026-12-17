@@ -55,7 +55,8 @@ A comprehensive, cross-platform AI Agent Skill and capability encyclopedia for *
 - **Streaming, VOD, Audio & Regional Platforms:**
   - **Twitch & Vimeo:** Live streams, VODs, Clips, Collections, password-protected & domain-restricted Vimeo embeds.
   - **Audio & Podcasts:** SoundCloud (tracks, sets, playlists, search), Bandcamp (lossless FLAC/WAV tracks, albums, weekly), Apple Podcasts, Mixcloud, Audiomack, BBC Sounds, NPR.
-  - **Asian & Broadcast TV:** Bilibili (18 extractors including bangumi, audio, dynamic, space), Niconico, Dailymotion, TVer, BBC/CNN/NBC/CBS/PBS/Arte/ZDF/ARD + **430+ Adobe Pass MSO** cable TV providers.
+  - **Chinese & East Asian Platforms:** **Douyin**, **Xiaohongshu (RedNote)**, **Weibo** (`WeiboUser`, `WeiboVideo`), **Bilibili** (28 classes incl. Bangumi, Cheese, `BiliIntl`, `BiliLive`), **Ixigua**, **Toutiao**, **Youku**, **iQIYI**, **Tencent Video (`vqq`)**, **MangoTV**, **Sohu**, **CCTV**, **AcFun**, **Douyu**, **Huya**, **QQ Music**, **NetEase Cloud Music**, **Ximalaya** podcasts, **Zhihu**, **Meipai**, **BaiduVideo**, plus Japanese **Niconico**, **TVer**, and **AbemaTV**.
+  - **Broadcast TV & International:** Dailymotion, BBC, CNN, NBC, CBS, PBS, Arte, ZDF, ARD, France.tv, SVT, RAI, CBC, VK, Rutube + **430+ Adobe Pass MSO** cable TV providers.
 - **Built-in Search Prefixes (No URL Needed):** `ytsearchN:`, `gvsearchN:` (Google Videos), `scsearchN:` (SoundCloud), `bilisearchN:`, `nicosearchN:`, `nicosearchdate:`, `yvsearch:`, `rkfnsearch:`, `prxstories:`, `prxseries:`, plus `--default-search auto`.
 - **Generic & HTML5 Fallback:** Extracts direct `<video>`/`<audio>`, `.m3u8` (HLS), `.mpd` (DASH), JSON-LD, OpenGraph, RSS/Atom podcast feeds, and embedded iframes on unlisted websites.
 - **Extractor Control:** `--list-extractors`, `--extractor-descriptions`, `--use-extractors` (regex/include/exclude), `--extractor-args` (YouTube `player_client`, `po_token`, `comment_sort`, Twitter `api=syndication`, etc.).
