@@ -12,8 +12,8 @@ A comprehensive, cross-platform AI Agent Skill and capability encyclopedia for *
    - Updates everything already installed and installs missing dependencies globally so `yt-dlp` runs with full capabilities on any OS.
 2. **Progressive-Disclosure Agent Skill ([`SKILL.md`](SKILL.md)):**
    - Keeps top-level agent instructions concise while routing to 8 deep, self-contained reference manuals under [`references/`](references/) so agents only load what a task needs.
-3. **Complete Platform, CLI, API & Community Plugin Coverage:**
-   - Documents all `1,756` registered extractors, `17` CLI option groups, format selection/sorting grammar, segment/chapter editing, subtitles/transcripts/live chat, SponsorBlock, livestreams, browser cookie & cable MSO auth, TLS impersonation, automation hooks, `yt_dlp.YoutubeDL` Python embedding, and verified community plugins.
+3. **Complete Platform, CLI, Research, API & Community Plugin Coverage:**
+   - Documents all `1,756` registered extractors, `17` CLI option groups, zero-download content research & comment mining, format selection/sorting grammar, segment/chapter editing, subtitles/transcripts/live chat, SponsorBlock, livestreams, browser cookie & cable MSO auth, TLS impersonation, automation hooks, `yt_dlp.YoutubeDL` Python embedding, and verified community plugins.
 
 ---
 
@@ -34,7 +34,8 @@ A comprehensive, cross-platform AI Agent Skill and capability encyclopedia for *
     ├── 05-subtitles-transcripts-thumbnails-metadata.md      # Subs, auto-transcripts, live_chat, thumbnails, JSON, comments
     ├── 06-sponsorblock-livestreams-playlists-filtering.md   # SponsorBlock, live DVR, playlist slicing, filters, archives
     ├── 07-auth-network-antibot-and-downloaders.md           # Browser cookies, .netrc, MSOs, --impersonate, proxies, aria2c
-    └── 08-automation-templates-python-api-and-plugins.md    # Output templates, --exec, Python API & community plugins
+    ├── 08-automation-templates-python-api-and-plugins.md    # Output templates, --exec, Python API & community plugins
+    └── 09-content-research-and-comment-mining.md            # Zero-download research, comments, heatmaps, social metrics
 ```
 
 ---
@@ -107,6 +108,15 @@ A comprehensive, cross-platform AI Agent Skill and capability encyclopedia for *
   - *JS Solver:* `yt-dlp-ejs`
   - *Auth & Age Bypass:* `yt-dlp-YTAgeGateBypass`, `yt-dlp-ChromeCookieUnlock`
   - *Postprocessors & Utilities:* `yt-dlp-dearrow`, `yt-dlp-returnyoutubedislike`, `srt_fix`, `yt-dlp-replaygain`, `yt-dlp-FixupMtime`, `yt-dont-lock-p`
+
+### 9. Content Research, Audience Intelligence & Comment Mining
+- **Zero-Download Research Engine:** Use `--skip-download`, `-s`/`--simulate`, `-j`/`-J`, `-O`/`--print-to-file`, and `--flat-playlist` to mine metrics, transcripts, and comments without downloading media files.
+- **Cross-Platform Comment Extraction (`--write-comments`):** Verified `_get_comments` support on **YouTube** (`comment_sort=top|new`, 5-level `max_comments`), **Instagram** (posts/Reels), **SoundCloud** (timed comments + `comments_sort_by`), **Bilibili** (comments + replies), **Patreon**, **Rokfin**, **Niconico Channel+**, **GameJolt**, **Mixch**, **BannedVideo**, and **PiaLive** *(note: TikTok exposes `comment_count` metrics without scraping comment text)*.
+- **YouTube Advanced Research:** Channel tabs (`/videos`, `/shorts`, `/streams`, `/playlists`, `/membership`, `/podcasts`, `/releases`, `/@handle/search?query=...`), personal feeds (`history`, `watchlater`, `subscriptions`, `recommended`, `notif`), Shorts audio pivots (`youtube:shorts:pivot:audio`), date-sorted search URLs (`sp=CAI`), `youtubetab:approximate_date`, `youtube:lang=CODE`, `youtube:player_skip`, and standalone `heatmap` ("Most Replayed" peaks) export.
+- **Social Network Research Signals:**
+  - **Instagram:** Stories, Hashtag feeds, Reels/carousels, comment mining, engagement counts, `instagram:app_id=web|ios`.
+  - **TikTok & Douyin:** User feeds, collections, livestreams, native captions/subtitles (`--write-subs`), `view_count`/`like_count`/`repost_count`/`comment_count`, music metadata.
+  - **Facebook / X / SoundCloud / LinkedIn / Twitch / Pinterest:** **Facebook Ad Library** (`facebook:ads` competitor ad research), Twitter Spaces & `twitter:api=syndication`, SoundCloud `trackstation` & `related`, LinkedIn Learning courses/events, Twitch Clips/Collections, Pinterest boards.
 
 ---
 
