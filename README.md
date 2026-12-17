@@ -122,7 +122,28 @@ A comprehensive, cross-platform AI Agent Skill and capability encyclopedia for *
 
 ## Quick Start
 
-### 1. Check, Update & Install All Dependencies Globally
+### 1. Install the Skill via `npx` (Recommended)
+
+Install directly from GitHub into Antigravity, Claude Code, Codex, Cursor, OpenCode, and other supported AI agents:
+
+```bash
+# Install globally for your detected agent(s) without prompts
+npx skills add MrFrazSultan/ytdlp-skill -g -y
+
+# Or install globally across ALL detected agents
+npx skills add MrFrazSultan/ytdlp-skill -g --all
+
+# Install only in the current project
+npx skills add MrFrazSultan/ytdlp-skill
+
+# Preview available skills without installing
+npx skills add MrFrazSultan/ytdlp-skill --list
+
+# Update installed skill later
+npx skills update -g -y
+```
+
+### 2. Check, Update & Install All `yt-dlp` Dependencies Globally
 
 **macOS / Linux:**
 ```bash
@@ -138,7 +159,7 @@ powershell -ExecutionPolicy Bypass -File scripts\bootstrap_ytdlp.ps1 -Apply
 powershell -ExecutionPolicy Bypass -File scripts\bootstrap_ytdlp.ps1 -Apply -WithPot
 ```
 
-### 2. Install as a Global Agent Skill
+### 3. Manual Global Skill Link (Optional Alternative to `npx`)
 
 **macOS / Linux (symlink into Antigravity / agent global skills):**
 ```bash
@@ -147,7 +168,7 @@ ln -sfn "$(pwd)" ~/.gemini/config/skills/yt-dlp
 ln -sfn "$(pwd)" ~/.agents/skills/yt-dlp
 ```
 
-**Windows (PowerShell symlink / copy into global skills):**
+**Windows (PowerShell copy into global skills):**
 ```powershell
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.gemini\config\skills", "$env:USERPROFILE\.agents\skills" | Out-Null
 Copy-Item -Recurse -Force . "$env:USERPROFILE\.gemini\config\skills\yt-dlp"
