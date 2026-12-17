@@ -124,17 +124,22 @@ A comprehensive, cross-platform AI Agent Skill and capability encyclopedia for *
 
 ### 1. Install the Skill via `npx` (Recommended)
 
-Install directly from GitHub into Antigravity, Claude Code, Codex, Cursor, OpenCode, and other supported AI agents:
+Install directly from GitHub into **Claude Code**, **OpenAI Codex**, **Antigravity / Gemini CLI**, Cursor, OpenCode, and other supported AI agents:
 
 ```bash
-# Install globally for your detected agent(s) without prompts
-npx skills add MrFrazSultan/ytdlp-skill -g -y
+# Install globally for Claude Code, Codex, and Antigravity together
+npx skills add MrFrazSultan/ytdlp-skill -g -a claude-code codex antigravity -y
+
+# Or install globally for a specific agent:
+npx skills add MrFrazSultan/ytdlp-skill -g -a claude-code -y   # Claude Code
+npx skills add MrFrazSultan/ytdlp-skill -g -a codex -y         # OpenAI Codex
+npx skills add MrFrazSultan/ytdlp-skill -g -a antigravity -y   # Antigravity / Gemini
 
 # Or install globally across ALL detected agents
 npx skills add MrFrazSultan/ytdlp-skill -g --all
 
-# Install only in the current project
-npx skills add MrFrazSultan/ytdlp-skill
+# Install only in the current project (installs to .agents/skills for Codex/Antigravity and links .claude/skills for Claude Code)
+npx skills add MrFrazSultan/ytdlp-skill -a claude-code codex antigravity -y
 
 # Preview available skills without installing
 npx skills add MrFrazSultan/ytdlp-skill --list
@@ -159,20 +164,35 @@ powershell -ExecutionPolicy Bypass -File scripts\bootstrap_ytdlp.ps1 -Apply
 powershell -ExecutionPolicy Bypass -File scripts\bootstrap_ytdlp.ps1 -Apply -WithPot
 ```
 
-### 3. Manual Global Skill Link (Optional Alternative to `npx`)
+### 3. Manual Global Skill Installation (Claude Code, Codex & Antigravity)
 
-**macOS / Linux (symlink into Antigravity / agent global skills):**
+**macOS / Linux (symlink into global agent directories):**
 ```bash
-mkdir -p ~/.gemini/config/skills ~/.agents/skills
-ln -sfn "$(pwd)" ~/.gemini/config/skills/yt-dlp
+mkdir -p ~/.claude/skills ~/.codex/skills ~/.gemini/config/skills ~/.agents/skills
+
+# Claude Code
+ln -sfn "$(pwd)" ~/.claude/skills/yt-dlp
+
+# OpenAI Codex (+ universal .agents/skills)
+ln -sfn "$(pwd)" ~/.codex/skills/yt-dlp
 ln -sfn "$(pwd)" ~/.agents/skills/yt-dlp
+
+# Antigravity / Gemini
+ln -sfn "$(pwd)" ~/.gemini/config/skills/yt-dlp
 ```
 
-**Windows (PowerShell copy into global skills):**
+**Windows (PowerShell copy into global agent directories):**
 ```powershell
-New-Item -ItemType Directory -Force "$env:USERPROFILE\.gemini\config\skills", "$env:USERPROFILE\.agents\skills" | Out-Null
-Copy-Item -Recurse -Force . "$env:USERPROFILE\.gemini\config\skills\yt-dlp"
-Copy-Item -Recurse -Force . "$env:USERPROFILE\.agents\skills\yt-dlp"
+$dirs = @(
+  "$env:USERPROFILE\.claude\skills\yt-dlp",
+  "$env:USERPROFILE\.codex\skills\yt-dlp",
+  "$env:USERPROFILE\.gemini\config\skills\yt-dlp",
+  "$env:USERPROFILE\.agents\skills\yt-dlp"
+)
+foreach ($d in $dirs) {
+  New-Item -ItemType Directory -Force (Split-Path $d) | Out-Null
+  Copy-Item -Recurse -Force . $d
+}
 ```
 
 ---
