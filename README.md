@@ -35,7 +35,8 @@ A comprehensive, cross-platform AI Agent Skill and capability encyclopedia for *
     ├── 06-sponsorblock-livestreams-playlists-filtering.md   # SponsorBlock, live DVR, playlist slicing, filters, archives
     ├── 07-auth-network-antibot-and-downloaders.md           # Browser cookies, .netrc, MSOs, --impersonate, proxies, aria2c
     ├── 08-automation-templates-python-api-and-plugins.md    # Output templates, --exec, Python API & community plugins
-    └── 09-content-research-and-comment-mining.md            # Zero-download research, comments, heatmaps, social metrics
+    ├── 09-content-research-and-comment-mining.md            # Zero-download research, comments, heatmaps, social metrics
+    └── 10-streaming-protocols-chunk-assembly-and-cloud-hosts.md # HLS/DASH/Mux/Cloudflare chunk assembly & non-social hosts
 ```
 
 ---
@@ -117,6 +118,12 @@ A comprehensive, cross-platform AI Agent Skill and capability encyclopedia for *
   - **Instagram:** Stories, Hashtag feeds, Reels/carousels, comment mining, engagement counts, `instagram:app_id=web|ios`.
   - **TikTok & Douyin:** User feeds, collections, livestreams, native captions/subtitles (`--write-subs`), `view_count`/`like_count`/`repost_count`/`comment_count`, music metadata.
   - **Facebook / X / SoundCloud / LinkedIn / Twitch / Pinterest:** **Facebook Ad Library** (`facebook:ads` competitor ad research), Twitter Spaces & `twitter:api=syndication`, SoundCloud `trackstation` & `related`, LinkedIn Learning courses/events, Twitch Clips/Collections, Pinterest boards.
+
+### 10. Chunked Streaming Protocols, Auto-Assembly & Non-Social Platforms
+- **Automatic Chunk Download & Reassembly:** Natively parses **HLS (`.m3u8` → `.ts`/`.fmp4` chunks)**, **MPEG-DASH (`.mpd` → `.m4s` chunks)**, **Microsoft Smooth Streaming (`.ism`)**, **Adobe HDS (`.f4m`)**, **RTMP/RTMPE**, and **WebSocket** streams—downloading fragments concurrently (`-N`), decrypting AES-128 HLS via `pycryptodomex`, splitting ad-break discontinuities (`--hls-split-discontinuity`), repairing timestamps (`--fixup`, `FixupM3u8`), and combining chunks + separate audio/video into one playable file via `ffmpeg`.
+- **Direct Manifest Capture:** Pass raw `.m3u8`, `.mpd`, or `stream.mux.com` URLs directly with `--referer`, `--add-headers`, `--cookies`, or `--impersonate` when embedded inside protected pages.
+- **Cloud Video Hosts & Embedded Players:** Dedicated extractors for **Mux** (`player.mux.com`, `stream.new/v`, `<mux-player>` / `<mux-video>` embeds + `playback-token`), **Cloudflare Stream**, **BunnyCDN**, **Wistia**, **JWPlatform**, **Brightcove**, **Kaltura**, **SproutVideo**, **Streamable**, **Loom**, and **Vimeo**.
+- **Independent Streaming, Memberships, EdTech & Archives:** **Kick**, **Rumble**, **Odysee (`lbry`)**, **PeerTube**, **Nebula**, **Dropout**, **Patreon**, **Substack**, **Udemy**, **Teachable**, **LinkedIn Learning**, **Khan Academy**, **MIT OCW**, **media.ccc.de**, **SlidesLive**, **TED**, **Internet Archive (`archive.org`)**, **UN Web TV**, RSS/Atom feeds, and `file://` URLs.
 
 ---
 
